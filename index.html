@@ -76,7 +76,7 @@ const CONFIG = {
   links: [["Канал по биологии","https://t.me/najmiddinov_bio"],["Канал по химии","https://t.me/najmiddinov_chem"],["Мои книги","https://t.me/najmiddinov_books"],["Курсы","https://t.me/najmiddinov_kurs"]]
 };
 </script>
-<script src="voprosy.js?v=1"></script>
+<script src="voprosy.js?v=2"></script>
 <script>
 "use strict";
 const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
@@ -115,8 +115,8 @@ function shareUrl(text){ const u = CONFIG.bot ? "https://t.me/"+CONFIG.bot : CON
   return "https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(text) }
 /* ---------- ВОПРОС–ОТВЕТ: опрос 5–11 класс и поиск ответа ---------- */
 const BASE = typeof VOP=="object" ? VOP : [];
-const src = i => { const s=SEC[BASE[i][0]]; return `Учебник ${s[0]} класса${s[1]?" → "+esc(s[1]):""} → ${esc(s[2])}` };
-const qid = i => { let h=5381; for(const c of BASE[i][1]) h=(h*33^c.charCodeAt(0))>>>0; return h.toString(36) };
+const src = i => { const s=SEC[BASE[i][0]]; return `${BASE[i][6]?`Тема: ${s[0]} класс`:`Учебник ${s[0]} класса`}${s[1]?" → "+esc(s[1]):""} → ${esc(s[2])}` };
+const qid = i => { let h=5381; for(const c of BASE[i][1]+BASE[i][2]) h=(h*33^c.charCodeAt(0))>>>0; return h.toString(36) };
 const words = s => (s.toLowerCase().replace(/ё/g,"е").match(/[a-zа-я0-9]+/g)||[]);
 const STOP = new Set("что это как какой какая какое какие каком какую каких каким чем где кто когда почему зачем сколько для при или она они оно его ее их так же ли бы не на по из от до со во об за над под есть быть бывает бывают называется называют называются относится относятся является являются такое чего чему кого у в с к о и а я мне расскажи объясни скажи пожалуйста находится находятся расположен происходит происходят идет вырабатывается вырабатываются образуется образуются делает делают работает выполняет нужен нужна нужны функция функции роль строение состоит значение определение отличается отличаются отличие привет здравствуйте салам спасибо".split(" "));
 const SYN = {"белков":"белок","лягушка":"земноводные","жаба":"земноводные","тритон":"земноводные","амфибии":"земноводные","ящерица":"пресмыкающиеся","змея":"пресмыкающиеся","рептилии":"пресмыкающиеся","голубь":"птицы","глист":"черви"};
@@ -127,25 +127,29 @@ function search(text){
   const all=[...new Set(words(text))], key=all.filter(w=>!STOP.has(w)&&w.length>1); if(!key.length) return [];
   const W=[1,.95,.6,.45], M=key.map(w=>{ const syn=Object.keys(SYN).find(x=>same(x,w)); return IDX.map(f=>{ let b=0; f.forEach((ws,k)=>{ if(W[k]>b&&ws.some(x=>same(w,x))) b=W[k]; if(syn&&W[k]*.8>b&&ws.some(x=>same(SYN[syn],x))) b=W[k]*.8 }); return b }) });
   const w=M.map(m=>Math.log(1+BASE.length/(1+m.filter(x=>x>0).length))), tot=w.reduce((a,b)=>a+b,0), rest=all.filter(x=>STOP.has(x)&&x.length>2);
-  const R=IDX.map((f,i)=>{ let s=0; M.forEach((m,k)=>s+=m[i]*w[k]); s/=tot; return [s?s+.04*rest.filter(x=>f[0].includes(x)).length-.004*f[0].length:0,i] }).filter(x=>x[0]>=.42).sort((x,y)=>y[0]-x[0]);
-  return R.filter(x=>x[0]>=R[0][0]*.7).slice(0,5).map(x=>x[1]);
+  const R=IDX.map((f,i)=>{ let s=0; M.forEach((m,k)=>s+=m[i]*w[k]); s/=tot; return [s?s+.04*rest.filter(x=>f[0].includes(x)).length-.004*f[0].length:0,i] }).filter(x=>x[0]>=.42&&!BASE[x[1]][5]).sort((x,y)=>y[0]-x[0]);
+  return R.filter(x=>x[0]>=R[0][0]*.7&&!BASE[x[1]][5]).slice(0,5).map(x=>x[1]);
 }
-let K=mem.get("grade",0), CH="", V=null;
-function pool(){ return BASE.map((_,i)=>i).filter(i=>{const s=SEC[BASE[i][0]];return (!K||s[0]==K)&&(CH===""||BASE[i][0]==CH)}) }
+let K=mem.get("grade",0), CH="", V=null, FM=mem.get("fmt","mix");
+const FORMS={mix:["Вперемешку",()=>true],open:["Про себя",q=>q[5]==0||q[5]==3],choice:["С вариантами",q=>!!q[4]],tf:["Верно или нет",q=>q[5]==4||q[5]==0&&!!q[4]]};
+function form(q){ if(FM!="mix") return FM; if(q[5]==1) return "choice"; if(q[5]==3) return "open"; if(q[5]==4) return "tf"; if(!q[4]) return "open"; const x=Math.random(); return x<.45?"open":x<.78?"choice":"tf" }
+function pool(){ return BASE.map((_,i)=>i).filter(i=>{const s=SEC[BASE[i][0]];return (!K||s[0]==K)&&(CH===""||BASE[i][0]==CH)&&FORMS[FM][1](BASE[i])}) }
 function vAsk(){
   if(!BASE.length) return show(`<h1>Вопрос–ответ</h1><p>Вопросы не загрузились. Проверь интернет и открой бота заново.</p>`,home);
   const st=mem.get("vop",{}), P=pool(), k=P.filter(i=>st[qid(i)]).length;
   show(`<h1>Вопрос–ответ</h1>
   <label>Найти ответ на свой вопрос<input id="sq" type="search" enterkeyhint="search" autocomplete="off"></label><div id="sr"></div>
   <h2 style="margin-top:28px">Опрос по школьной программе</h2>
-  <p>Ответь про себя, открой ответ и сравни. Под ответом указано, где это в учебнике.</p>
+  <p>Выбери, как отвечать, класс и тему. Под каждым ответом указано, откуда он.</p>
+  <div class="chips">${Object.keys(FORMS).map(f=>`<button data-f="${f}" class="${f==FM?"on":""}" aria-pressed="${f==FM}">${FORMS[f][0]}</button>`).join("")}</div>
   <div class="chips">${[0,5,6,7,8,9,10,11].map(g=>`<button data-g="${g}" class="${g==K?"on":""}" aria-pressed="${g==K}">${g?g+" класс":"Все"}</button>`).join("")}</div>
   ${K?`<label>Тема<select id="ch"><option value="">Все темы</option>${SEC.map((s,j)=>s[0]==K?`<option value="${j}" ${CH===j?"selected":""}>${esc(s[2])}</option>`:"").join("")}</select></label>`:""}
-  <div><p>Знаешь ${k} из ${P.length}</p><div class="meter"><i style="width:${k/P.length*100}%"></i></div></div>
-  <button class="btn" id="go">Начать опрос</button>${foot()}`,home);
+  <div><p>Знаешь ${k} из ${P.length}</p><div class="meter"><i style="width:${P.length?k/P.length*100:0}%"></i></div></div>
+  <button class="btn" id="go" ${P.length?"":"disabled"}>Начать опрос</button>${foot()}`,home);
   app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{K=+b.dataset.g;CH="";mem.set("grade",K);const y=scrollY;vAsk();scrollTo(0,y)});
+  app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{FM=b.dataset.f;mem.set("fmt",FM);const y=scrollY;vAsk();scrollTo(0,y)});
   if(K)$("#ch").onchange=e=>{CH=e.target.value===""?"":+e.target.value;const y=scrollY;vAsk();scrollTo(0,y)};
-  let t; const run=()=>{ const x=$("#sq").value.trim(); if(x.length<2){$("#sr").innerHTML="";return}
+  let t; const run=()=>{ if(!$("#sq"))return; const x=$("#sq").value.trim(); if(x.length<2){$("#sr").innerHTML="";return}
     const r=search(x);
     $("#sr").innerHTML=r.length?r.map(i=>`<div class="note" style="margin-top:10px"><p>${esc(BASE[i][1])}</p><p style="margin-top:6px"><b>${esc(BASE[i][2])}</b></p>${BASE[i][3]?`<p style="margin-top:6px">${esc(BASE[i][3])}</p>`:""}<p class="mut sm" style="margin-top:6px">${src(i)}</p></div>`).join("")
       :`<div class="note" style="margin-top:10px">В базе такого ответа нет. Попробуй написать короче, например «строение нефрона», или <a href="${CONFIG.me}">спроси учителя</a>.</div>` };
@@ -155,20 +159,42 @@ function vAsk(){
 function vQ(){
   if(!V.q.length) return vEnd();
   const i=V.q[0], q=BASE[i], s=SEC[q[0]];
-  show(`<div class="bar"><b>${s[0]} класс</b><span>${V.n?`знал ${V.ok} из ${V.n}`:"вопрос 1"}</span></div>
-  <div class="card"><p class="q">${esc(q[1])}</p>${V.open?`<div class="an"><p><b>${esc(q[2])}</b></p>${q[3]?`<p style="margin-top:8px">${esc(q[3])}</p>`:""}<p class="mut sm" style="margin-top:12px">${src(i)}</p></div>`:""}</div>
-  ${V.open?`<div class="row"><button class="btn g" id="n">Не знал</button><button class="btn" id="y">Знал</button></div>`:`<button class="btn" id="o">Показать ответ</button>`}
-  ${V.n?`<button class="btn g" id="e">Закончить</button>`:""}`,vAsk);
-  if(V.n)$("#e").onclick=vEnd;
-  if(!V.open) return $("#o").onclick=()=>{V.open=true;vQ()};
-  const mark=y=>{ const st=mem.get("vop",{}); V.n++; V.open=false; V.q.shift();
-    if(y){V.ok++;st[qid(i)]=1}else{delete st[qid(i)];const t=s[0]+" класс: "+s[2];V.miss[t]=(V.miss[t]||0)+1;V.q.splice(Math.min(6,V.q.length),0,i)}
-    mem.set("vop",st); buzz(y); vQ() };
-  $("#y").onclick=()=>mark(true); $("#n").onclick=()=>mark(false);
+  if(V.cur!==i||!V.f){ V.cur=i; V.open=false; V.f=form(q); V.pick=null;
+    if(V.f=="choice") V.o=shuf([q[2],...q[4]]);
+    if(V.f=="tf"&&q[5]!=4){ V.t=Math.random()<.5; V.say=V.t?q[2]:pick(q[4]) } }
+  const head=`<div class="bar"><b>${s[0]} класс</b><span>${V.n?`верно ${V.ok} из ${V.n}`:"вопрос 1"}</span></div>`;
+  const exp=()=>`<div class="an"><p><b>${esc(q[2])}</b></p>${q[3]?`<p style="margin-top:8px">${esc(q[3])}</p>`:""}<p class="mut sm" style="margin-top:12px">${src(i)}</p></div>`;
+  const end=V.n?`<button class="btn g" id="e">Закончить</button>`:"";
+  const mark=y=>{ const st=mem.get("vop",{}); V.n++;
+    if(y){V.ok++;st[qid(i)]=1}else{delete st[qid(i)];const t=s[0]+" класс: "+s[2];V.miss[t]=(V.miss[t]||0)+1}
+    mem.set("vop",st); buzz(y); return y };
+  const next=y=>{ V.q.shift(); if(!y)V.q.splice(Math.min(6,V.q.length),0,i); V.cur=null; vQ() };
+  const wire=()=>{ if($("#e"))$("#e").onclick=vEnd };
+  if(V.f=="open"){
+    show(`${head}<div class="card"><p class="q">${esc(q[1])}</p>${V.open?exp():""}</div>
+    ${V.open?`<div class="row"><button class="btn g" id="n">Не знал</button><button class="btn" id="y">Знал</button></div>`:`<button class="btn" id="o">Показать ответ</button>`}${end}`,vAsk); wire();
+    if(!V.open) return $("#o").onclick=()=>{V.open=true;vQ()};
+    $("#y").onclick=()=>next(mark(true)); $("#n").onclick=()=>next(mark(false)); return;
+  }
+  if(V.f=="choice"){
+    const L4="ABCDEF", done=V.pick!==null, y=done&&V.o[V.pick]===q[2];
+    show(`${head}<p>${esc(q[1])}</p><div>${V.o.map((o,k)=>`<button class="opt ${done?(o===q[2]?"ok":k===V.pick?"no":""):""}" data-o="${k}" ${done?"disabled":""}><b>${L4[k]})</b><span>${esc(o)}</span></button>`).join("")}</div>
+    ${done?`<div class="note ${y?"ok":"no"}"><b>${y?"Верно.":"Неверно."}</b> ${esc(q[3])}<p class="mut sm" style="margin-top:8px">${src(i)}</p></div><button class="btn" id="nx">Дальше</button>`:""}${end}`,vAsk); wire();
+    if(done) $("#nx").onclick=()=>next(y);
+    else app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{V.pick=+b.dataset.o;mark(V.o[V.pick]===q[2]);vQ()});
+    if(done) $("#nx").scrollIntoView({block:"nearest"});
+    return;
+  }
+  const truth=q[5]==4?q[2]=="Верно":V.t, done=V.pick!==null, y=done&&V.pick===truth;
+  show(`${head}<div class="card"><p class="q">${esc(q[1])}</p>${q[5]==4?"":`<p>Ответ: <b>${esc(V.say)}</b></p>`}</div>
+  ${done?`<div class="note ${y?"ok":"no"}"><b>${y?"Правильно.":"Неправильно."}</b> ${q[5]==4?"":truth?"Ответ верный. ":`Верный ответ: ${esc(q[2])}. `}${esc(q[3])}<p class="mut sm" style="margin-top:8px">${src(i)}</p></div><button class="btn" id="nx">Дальше</button>`
+   :`<div class="row"><button class="btn g" id="f">Неверно</button><button class="btn" id="t">Верно</button></div>`}${end}`,vAsk); wire();
+  if(done) $("#nx").onclick=()=>next(y);
+  else { const go=v=>{V.pick=v;mark(v===truth);vQ()}; $("#t").onclick=()=>go(true); $("#f").onclick=()=>go(false) }
 }
 function vEnd(){
   const m=Object.entries(V.miss).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  show(`<p><span class="big">${V.ok}</span> из ${V.n} ты знал</p>${m.length?`<h2>Что повторить</h2><ul style="margin:8px 0;padding-left:22px">${m.map(x=>`<li>${esc(x[0])}</li>`).join("")}</ul>`:""}
+  show(`<p><span class="big">${V.ok}</span> из ${V.n} верно</p>${m.length?`<h2>Что повторить</h2><ul style="margin:8px 0;padding-left:22px">${m.map(x=>`<li>${esc(x[0])}</li>`).join("")}</ul>`:""}
   <button class="btn" id="a">Ещё вопросы</button><a class="btn g" href="${esc(shareUrl(`Мой результат в опросе по биологии: ${V.ok} из ${V.n}. Проверь себя!`))}">Поделиться результатом</a>${foot()}`,vAsk);
   $("#a").onclick=vAsk;
 }
