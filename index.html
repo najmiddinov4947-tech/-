@@ -57,7 +57,7 @@ svg text{font-family:inherit;font-size:14px;fill:var(--ink)}svg{display:block;wi
 .words button{background:none;border:0;border-bottom:2px dotted var(--mut);padding:7px 2px;min-height:44px}
 .words .ok{background:var(--okb);border-color:var(--ok)}.words .no{background:var(--nob);border-color:var(--no);text-decoration:line-through}
 label{display:block}label input{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--mut);border-radius:8px;background:var(--bg);font-size:19px}
-label input.ok{border-color:var(--ok);background:var(--okb)}label input.no{border-color:var(--no);background:var(--nob)}
+label select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--mut);border-radius:8px;background:var(--bg);color:inherit;font:inherit}label input.ok{border-color:var(--ok);background:var(--okb)}label input.no{border-color:var(--no);background:var(--nob)}
 .meter{height:9px;background:var(--soft);border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc)}
 .file{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0;color:inherit;text-decoration:none;overflow-wrap:anywhere}
 .file b{display:block}.foot{border-top:1px solid var(--ink);margin-top:34px;padding-top:12px;font-size:16px;color:var(--mut)}
@@ -76,6 +76,7 @@ const CONFIG = {
   links: [["Канал по биологии","https://t.me/najmiddinov_bio"],["Канал по химии","https://t.me/najmiddinov_chem"],["Мои книги","https://t.me/najmiddinov_books"],["Курсы","https://t.me/najmiddinov_kurs"]]
 };
 </script>
+<script src="voprosy.js?v=1"></script>
 <script>
 "use strict";
 const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
@@ -110,6 +111,74 @@ function show(html, back){
   scrollTo(0,0);
 }
 const foot = () => `<div class="foot"><b>${esc(CONFIG.author)}</b><br>${esc(CONFIG.sub)}<br><a href="${CONFIG.me}">Задать вопрос учителю</a></div>`;
+function shareUrl(text){ const u = CONFIG.bot ? "https://t.me/"+CONFIG.bot : CONFIG.links[0][1];
+  return "https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(text) }
+/* ---------- ВОПРОС–ОТВЕТ: опрос 5–11 класс и поиск ответа ---------- */
+const BASE = typeof VOP=="object" ? VOP : [];
+const src = i => { const s=SEC[BASE[i][0]]; return `Учебник ${s[0]} класса${s[1]?" → "+esc(s[1]):""} → ${esc(s[2])}` };
+const qid = i => { let h=5381; for(const c of BASE[i][1]) h=(h*33^c.charCodeAt(0))>>>0; return h.toString(36) };
+const words = s => (s.toLowerCase().replace(/ё/g,"е").match(/[a-zа-я0-9]+/g)||[]);
+const STOP = new Set("что это как какой какая какое какие каком какую каких каким чем где кто когда почему зачем сколько для при или она они оно его ее их так же ли бы не на по из от до со во об за над под есть быть бывает бывают называется называют называются относится относятся является являются такое чего чему кого у в с к о и а я мне расскажи объясни скажи пожалуйста находится находятся расположен происходит происходят идет вырабатывается вырабатываются образуется образуются делает делают работает выполняет нужен нужна нужны функция функции роль строение состоит значение определение отличается отличаются отличие привет здравствуйте салам спасибо".split(" "));
+const SYN = {"белков":"белок","лягушка":"земноводные","жаба":"земноводные","тритон":"земноводные","амфибии":"земноводные","ящерица":"пресмыкающиеся","змея":"пресмыкающиеся","рептилии":"пресмыкающиеся","голубь":"птицы","глист":"черви"};
+const same = (a,b) => { if(a===b) return true; const m=Math.min(a.length,b.length); if(m<4||Math.abs(a.length-b.length)>4) return false; let k=0; while(k<m&&a[k]===b[k]) k++; return (k>3||k==3&&Math.max(a.length,b.length)<6)&&k/m>=(m<6?.6:.7) };
+let IDX=null;
+function search(text){
+  IDX=IDX||BASE.map(q=>[words(q[1]),words(q[2]),words(q[3]),words(SEC[q[0]][2])]);
+  const all=[...new Set(words(text))], key=all.filter(w=>!STOP.has(w)&&w.length>1); if(!key.length) return [];
+  const W=[1,.95,.6,.45], M=key.map(w=>{ const syn=Object.keys(SYN).find(x=>same(x,w)); return IDX.map(f=>{ let b=0; f.forEach((ws,k)=>{ if(W[k]>b&&ws.some(x=>same(w,x))) b=W[k]; if(syn&&W[k]*.8>b&&ws.some(x=>same(SYN[syn],x))) b=W[k]*.8 }); return b }) });
+  const w=M.map(m=>Math.log(1+BASE.length/(1+m.filter(x=>x>0).length))), tot=w.reduce((a,b)=>a+b,0), rest=all.filter(x=>STOP.has(x)&&x.length>2);
+  const R=IDX.map((f,i)=>{ let s=0; M.forEach((m,k)=>s+=m[i]*w[k]); s/=tot; return [s?s+.04*rest.filter(x=>f[0].includes(x)).length-.004*f[0].length:0,i] }).filter(x=>x[0]>=.42).sort((x,y)=>y[0]-x[0]);
+  return R.filter(x=>x[0]>=R[0][0]*.7).slice(0,5).map(x=>x[1]);
+}
+let K=mem.get("grade",0), CH="", V=null;
+function pool(){ return BASE.map((_,i)=>i).filter(i=>{const s=SEC[BASE[i][0]];return (!K||s[0]==K)&&(CH===""||BASE[i][0]==CH)}) }
+function vAsk(){
+  if(!BASE.length) return show(`<h1>Вопрос–ответ</h1><p>Вопросы не загрузились. Проверь интернет и открой бота заново.</p>`,home);
+  const st=mem.get("vop",{}), P=pool(), k=P.filter(i=>st[qid(i)]).length;
+  show(`<h1>Вопрос–ответ</h1>
+  <label>Найти ответ на свой вопрос<input id="sq" type="search" enterkeyhint="search" autocomplete="off"></label><div id="sr"></div>
+  <h2 style="margin-top:28px">Опрос по школьной программе</h2>
+  <p>Ответь про себя, открой ответ и сравни. Под ответом указано, где это в учебнике.</p>
+  <div class="chips">${[0,5,6,7,8,9,10,11].map(g=>`<button data-g="${g}" class="${g==K?"on":""}" aria-pressed="${g==K}">${g?g+" класс":"Все"}</button>`).join("")}</div>
+  ${K?`<label>Тема<select id="ch"><option value="">Все темы</option>${SEC.map((s,j)=>s[0]==K?`<option value="${j}" ${CH===j?"selected":""}>${esc(s[2])}</option>`:"").join("")}</select></label>`:""}
+  <div><p>Знаешь ${k} из ${P.length}</p><div class="meter"><i style="width:${k/P.length*100}%"></i></div></div>
+  <button class="btn" id="go">Начать опрос</button>${foot()}`,home);
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{K=+b.dataset.g;CH="";mem.set("grade",K);const y=scrollY;vAsk();scrollTo(0,y)});
+  if(K)$("#ch").onchange=e=>{CH=e.target.value===""?"":+e.target.value;const y=scrollY;vAsk();scrollTo(0,y)};
+  let t; const run=()=>{ const x=$("#sq").value.trim(); if(x.length<2){$("#sr").innerHTML="";return}
+    const r=search(x);
+    $("#sr").innerHTML=r.length?r.map(i=>`<div class="note" style="margin-top:10px"><p>${esc(BASE[i][1])}</p><p style="margin-top:6px"><b>${esc(BASE[i][2])}</b></p>${BASE[i][3]?`<p style="margin-top:6px">${esc(BASE[i][3])}</p>`:""}<p class="mut sm" style="margin-top:6px">${src(i)}</p></div>`).join("")
+      :`<div class="note" style="margin-top:10px">В базе такого ответа нет. Попробуй написать короче, например «строение нефрона», или <a href="${CONFIG.me}">спроси учителя</a>.</div>` };
+  $("#sq").oninput=()=>{clearTimeout(t);t=setTimeout(run,250)};
+  $("#go").onclick=()=>{ const st=mem.get("vop",{}), P=shuf(pool()); V={q:[...P.filter(i=>!st[qid(i)]),...P.filter(i=>st[qid(i)])],ok:0,n:0,miss:{},open:false}; vQ() };
+}
+function vQ(){
+  if(!V.q.length) return vEnd();
+  const i=V.q[0], q=BASE[i], s=SEC[q[0]];
+  show(`<div class="bar"><b>${s[0]} класс</b><span>${V.n?`знал ${V.ok} из ${V.n}`:"вопрос 1"}</span></div>
+  <div class="card"><p class="q">${esc(q[1])}</p>${V.open?`<div class="an"><p><b>${esc(q[2])}</b></p>${q[3]?`<p style="margin-top:8px">${esc(q[3])}</p>`:""}<p class="mut sm" style="margin-top:12px">${src(i)}</p></div>`:""}</div>
+  ${V.open?`<div class="row"><button class="btn g" id="n">Не знал</button><button class="btn" id="y">Знал</button></div>`:`<button class="btn" id="o">Показать ответ</button>`}
+  ${V.n?`<button class="btn g" id="e">Закончить</button>`:""}`,vAsk);
+  if(V.n)$("#e").onclick=vEnd;
+  if(!V.open) return $("#o").onclick=()=>{V.open=true;vQ()};
+  const mark=y=>{ const st=mem.get("vop",{}); V.n++; V.open=false; V.q.shift();
+    if(y){V.ok++;st[qid(i)]=1}else{delete st[qid(i)];const t=s[0]+" класс: "+s[2];V.miss[t]=(V.miss[t]||0)+1;V.q.splice(Math.min(6,V.q.length),0,i)}
+    mem.set("vop",st); buzz(y); vQ() };
+  $("#y").onclick=()=>mark(true); $("#n").onclick=()=>mark(false);
+}
+function vEnd(){
+  const m=Object.entries(V.miss).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  show(`<p><span class="big">${V.ok}</span> из ${V.n} ты знал</p>${m.length?`<h2>Что повторить</h2><ul style="margin:8px 0;padding-left:22px">${m.map(x=>`<li>${esc(x[0])}</li>`).join("")}</ul>`:""}
+  <button class="btn" id="a">Ещё вопросы</button><a class="btn g" href="${esc(shareUrl(`Мой результат в опросе по биологии: ${V.ok} из ${V.n}. Проверь себя!`))}">Поделиться результатом</a>${foot()}`,vAsk);
+  $("#a").onclick=vAsk;
+}
+function home(){
+  show(`<h1>Помощник в биологии</h1><ol class="toc">
+  <li><button id="h1"><span class="r"><span>1</span><span>Вопрос–ответ</span><i></i><em>${num(BASE.length)} вопросов</em></span><small>Опрос по программе 5–11 класса и поиск ответа с указанием темы учебника</small></button></li>
+  <li><button id="h2"><span class="r"><span>2</span><span>Библиотека</span><i></i><em>файлы</em></span><small>Варианты, конспекты, каналы и книги</small></button></li></ol>${foot()}`);
+  $("#h1").onclick=vAsk; $("#h2").onclick=vLib;
+}
+
 /* ---------- БИБЛИОТЕКА: сама находит файлы, загруженные в репозиторий ---------- */
 const EXT=/\.(pdf|docx?|pptx?|xlsx?|zip|epub|jpe?g|png|mp3|mp4)$/i;
 function repo(){const m=location.hostname.match(/^([^.]+)\.github\.io$/i);if(!m)return null;const p=location.pathname.split("/").filter(x=>x&&!/\.html$/i.test(x));return{o:m[1],r:p[0]||m[1]+".github.io",base:p[0]?"/"+p[0]+"/":"/"}}
@@ -120,7 +189,7 @@ async function files(){
   }catch(e){if(c)return c.l;throw e}
 }
 function vLib(){
-  show(`<h1>Библиотека</h1><div id="fl"><p class="mut">Загружаю список…</p></div><h2 style="margin-top:28px">Каналы и книги</h2>${CONFIG.links.map(l=>`<a class="file" href="${l[1]}"><b>${esc(l[0])}</b><span class="mut sm">${l[1].replace("https://","")}</span></a>`).join("")}${foot()}`);
+  show(`<h1>Библиотека</h1><div id="fl"><p class="mut">Загружаю список…</p></div><h2 style="margin-top:28px">Каналы и книги</h2>${CONFIG.links.map(l=>`<a class="file" href="${l[1]}"><b>${esc(l[0])}</b><span class="mut sm">${l[1].replace("https://","")}</span></a>`).join("")}${foot()}`,home);
   files().then(l=>{const box=$("#fl");if(!box)return;
     if(!l||!l.length){box.innerHTML=`<p>Файлов пока нет. Новые варианты и конспекты появятся здесь.</p>`;return}
     const G={};l.forEach(f=>{const a=f.p.split("/");(G[a.length>1?a[0]:"Материалы"]=G[a.length>1?a[0]:"Материалы"]||[]).push(f)});
@@ -129,7 +198,7 @@ function vLib(){
     box.innerHTML=`<label>Поиск<input id="sq" autocomplete="off"></label><div id="sr">${draw("")}</div>`;$("#sq").oninput=e=>$("#sr").innerHTML=draw(e.target.value.trim().toLowerCase());
   }).catch(()=>{const b=$("#fl");if(b){b.innerHTML=`<p>Не получилось загрузить список файлов. Проверь интернет и попробуй ещё раз.</p><button class="btn g" id="rt" style="margin-top:12px">Повторить</button>`;$("#rt").onclick=vLib}});
 }
-vLib();
+home();
 </script>
 </body>
 </html>
