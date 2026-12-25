@@ -115,7 +115,7 @@ function shareUrl(text){ const u = CONFIG.bot ? "https://t.me/"+CONFIG.bot : CON
   return "https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(text) }
 /* ---------- ВОПРОС–ОТВЕТ: опрос 5–11 класс и поиск ответа ---------- */
 const BASE = typeof VOP=="object" ? VOP : [];
-const src = i => { const s=SEC[BASE[i][0]]; return `${BASE[i][6]?`Тема: ${s[0]} класс`:`Учебник ${s[0]} класса`}${s[1]?" → "+esc(s[1]):""} → ${esc(s[2])}` };
+const src = i => { const s=SEC[BASE[i][0]]; return `${s[1][0]=="§"&&!BASE[i][6]?`Учебник ${s[0]} класса`:`Тема: ${s[0]} класс`}${s[1]?" → "+esc(s[1]):""} → ${esc(s[2])}` };
 const qid = i => { let h=5381; for(const c of BASE[i][1]+BASE[i][2]) h=(h*33^c.charCodeAt(0))>>>0; return h.toString(36) };
 const words = s => (s.toLowerCase().replace(/ё/g,"е").match(/[a-zа-я0-9]+/g)||[]);
 const STOP = new Set("что это как какой какая какое какие каком какую каких каким чем где кто когда почему зачем сколько для при или она они оно его ее их так же ли бы не на по из от до со во об за над под есть быть бывает бывают называется называют называются относится относятся является являются такое чего чему кого у в с к о и а я мне расскажи объясни скажи пожалуйста находится находятся расположен происходит происходят идет вырабатывается вырабатываются образуется образуются делает делают работает выполняет нужен нужна нужны функция функции роль строение состоит значение определение отличается отличаются отличие привет здравствуйте салам спасибо".split(" "));
@@ -200,7 +200,7 @@ function vEnd(){
 }
 function home(){
   show(`<h1>Помощник в биологии</h1><ol class="toc">
-  <li><button id="h1"><span class="r"><span>1</span><span>Вопрос–ответ</span><i></i><em>${num(BASE.length)} вопросов</em></span><small>Опрос по программе 5–11 класса и поиск ответа с указанием темы учебника</small></button></li>
+  <li><button id="h1"><span class="r"><span>1</span><span>Вопрос–ответ</span><i></i><em>${num(BASE.length)} вопросов</em></span><small>Опрос по программе 5–11 класса и поиск ответа с указанием класса и темы</small></button></li>
   <li><button id="h2"><span class="r"><span>2</span><span>Библиотека</span><i></i><em>файлы</em></span><small>Варианты, конспекты, каналы и книги</small></button></li></ol>${foot()}`);
   $("#h1").onclick=vAsk; $("#h2").onclick=vLib;
 }
