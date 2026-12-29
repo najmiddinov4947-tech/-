@@ -93,6 +93,14 @@ main .ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.ol li{d
 .gm{display:grid;gap:10px}.gm button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;padding:15px 16px;border-radius:14px}.gm b{font:600 17px/1.3 Unbounded,sans-serif}.gm span{grid-column:1/-1;font-size:15.5px;color:var(--mut)}.gm small{grid-row:1;grid-column:2;align-self:center;font-size:14px;background:var(--yel);color:#121a2b;border-radius:8px;padding:2px 9px;white-space:nowrap}
 .fs>*+*{margin-top:9px}.kb{border-left:0;background:var(--yel);color:#121a2b}.kb .mut{color:#3d3a1a}.li{margin:6px 0 0;padding-left:22px}
 @media(min-width:900px){.pc .gm{grid-template-columns:1fr 1fr}}
+nav .hot{background:var(--yel);color:#121a2b;font-weight:700}
+.sh2 button[aria-pressed=false]{background:var(--card);color:var(--ink)}
+.cl{display:grid;gap:12px}.cc{padding:0 0 12px;border-radius:16px;overflow:hidden;text-align:left;line-height:1.3}.cc img{display:block;width:100%;height:auto;margin-bottom:10px}.cc b,.cc span{display:block;padding-inline:14px}.cc b{font:600 16px/1.3 Unbounded,sans-serif}.cc span{font-size:16px;color:var(--mut);margin-top:2px}
+.cs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scrollbar-width:thin}.cs button{flex:0 0 92%;padding:0;border:0;border-radius:16px;overflow:hidden;scroll-snap-align:center;line-height:0;touch-action:pan-x pan-y}.cs button:only-child{flex-basis:100%}.cs img{width:100%;height:auto}
+.ad{position:relative}.adb{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:16px;background:#fff6cf;border:2px solid var(--yel);color:#121a2b;line-height:1.3}.adb img{width:96px;height:96px;object-fit:cover;object-position:0 50%;border-radius:10px;display:block}.adb img.bkc{width:auto;height:112px;margin:auto;object-fit:contain;border-radius:3px;box-shadow:3px 4px 10px #0004}
+.adb span>*{display:block;font-style:normal}.adb small{font-size:13.5px;font-weight:700;color:#0c2a86}.adb b{font-weight:700;font-size:17px;margin:1px 0 4px;padding-right:22px}.adb em{font-size:15px}.adb i{font-weight:700;font-size:15px;margin-top:2px}
+.adx{position:absolute;top:2px;right:2px;min-height:44px;width:44px;padding:0;background:none;color:#121a2b;font-size:17px;z-index:1}
+@media(min-width:900px){.pc .cl{grid-template-columns:1fr 1fr}.pc .cs button{flex-basis:60%}}
 </style></head>
 <body><div id="app"></div>
 <script>
@@ -104,15 +112,15 @@ const CONFIG = {
   me: "https://t.me/njmddnv",
   links: [["Канал по биологии","https://t.me/najmiddinov_bio"],["Канал по химии","https://t.me/najmiddinov_chem"],["Мои книги","https://t.me/najmiddinov_books"],["Курсы","https://t.me/najmiddinov_kurs"]]
 };
-const VER=1798555296;
+const VER=1798556104;
 const AVA="data:image/jpeg;base64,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";
 </script>
 <script src="voprosy.js?v=1798193442"></script>
-<script src="kartinki.js?v=1798555296"></script>
-<script src="terminy.js?v=1798555296"></script>
-<script src="lishnij.js?v=1798555296"></script>
-<script src="poryadok.js?v=1798555296"></script>
-<script src="baza.js?v=1798555296"></script>
+<script src="kartinki.js?v=1798556104"></script>
+<script src="terminy.js?v=1798556104"></script>
+<script src="lishnij.js?v=1798556104"></script>
+<script src="poryadok.js?v=1798556104"></script>
+<script src="baza.js?v=1798556104"></script>
 <script>
 "use strict";
 const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
@@ -151,13 +159,13 @@ if (FS) {
 let onBack = null, NOW = "";
 if (can("6.1")) tg.BackButton.onClick(()=>onBack&&onBack());
 const TABS = {ask:["Опрос",()=>vAsk()],pics:["Картинки",()=>vPics()],terms:["Игры",()=>vTerms()],find:["Поиск",()=>vFind()]};
-/* раздел «Книги» пока скрыт. Чтобы вернуть: TABS.books=["Книги",()=>vBooks()] */
+/* пятая вкладка «Курсы» добавляется в shop.js */
 /* tab — открытая вкладка; back — экран внутри вкладки (опрос, результат): шапка и подвал скрыты */
 function show(html, tab, back){
-  onBack = back||null;
+  onBack = back||null; adBack = null;
   if (can("6.1")) back ? tg.BackButton.show() : tg.BackButton.hide();
   app.innerHTML = (back?"":`<header><div class="wrap"><div><h1>Помощник<br>в биологии</h1><p><b>${esc(CONFIG.author)}</b><br>${esc(CONFIG.sub)}</p>${FS?`<button id="fs">${fsText()}</button>`:""}</div><img src="${AVA}" alt="" width="92" height="92"></div></header>`)
-    + `<nav aria-label="Разделы"><div class="wrap">${Object.keys(TABS).map(k=>`<button data-t="${k}" ${k==tab?'aria-current="page"':""}>${TABS[k][0]}</button>`).join("")}</div></nav><main class="wrap sp">${html}</main>`
+    + `<nav aria-label="Разделы"><div class="wrap">${Object.keys(TABS).map(k=>`<button data-t="${k}" ${k=="shop"?'class="hot"':""} ${k==tab?'aria-current="page"':""}>${TABS[k][0]}</button>`).join("")}</div></nav><main class="wrap sp">${html}</main>`
     + (back?"":`<footer><div class="wrap"><h3>${esc(CONFIG.author)}</h3><p>Запись на онлайн-курсы:</p><p><a href="tel:+998999726465">+998 99 972 64 65</a><a href="${CONFIG.me}">@njmddnv</a></p></div></footer>`);
   app.querySelectorAll("[data-t]").forEach(b=>b.onclick=TABS[b.dataset.t][1]);
   if ($("#fs")) $("#fs").onclick=()=>{ const f=tg.isFullscreen; mem.set("win",f?1:0); f?tg.exitFullscreen():tg.requestFullscreen() };
@@ -206,7 +214,7 @@ function vAsk(){
   <div class="gr">${[5,6,7,8,9,10,11,0].map(g=>`<button data-g="${g}" aria-pressed="${g==K}"><b>${g||"Все"}</b><span>${SUBJ[g]}</span></button>`).join("")}</div>
   ${K?`<label>Тема<select id="ch"><option value="">Все темы</option>${SEC.map((s,j)=>s[0]==K?`<option value="${j}" ${CH===j?"selected":""}>${esc(s[2])}</option>`:"").join("")}</select></label>`:""}
   <div><h3>Как отвечать</h3><div class="row" style="margin-top:9px">${Object.keys(FORMS).map(f=>`<button data-f="${f}" aria-pressed="${f==FM}">${FORMS[f][0]}</button>`).join("")}</div></div>
-  <button class="go full" id="go" ${P.length?"":"disabled"}>Начать опрос</button>`,"ask");
+  <button class="go full" id="go" ${P.length?"":"disabled"}>Начать опрос</button>${adHome()}`,"ask");
   app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{K=+b.dataset.g;CH="";mem.set("grade",K);keep(vAsk)});
   app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{FM=b.dataset.f;mem.set("fmt",FM);keep(vAsk)});
   if(K)$("#ch").onchange=e=>{CH=e.target.value===""?"":+e.target.value;keep(vAsk)};
@@ -227,7 +235,7 @@ function vQ(){
     +(done?`<div class="msg ${y?"ok":"no"}"><p class="an">${y?"Верно!":"Неверно"}</p>${q[3]?`<p>${esc(q[3])}</p>`:""}${from}</div>${nx}`:"");
   else h=card(q[5]==4?"":`<p>Ответ: <strong>${esc(V.say)}</strong></p>`)+(done?`<div class="msg ${y?"ok":"no"}"><p class="an">${y?"Правильно!":"Неправильно"}</p><p>${q[5]==4?"":truth?"Ответ верный. ":`Верный ответ: ${esc(q[2])}. `}${esc(q[3])}</p>${from}</div>${nx}`
     :`<div class="two"><button class="blue" data-v="1">Верно</button><button class="blue" data-v="0">Неверно</button></div>`);
-  show(`<p class="st"><b>${s[0]} класс</b><span>${V.n?`верно ${V.ok} из ${V.n}`:"вопрос 1"}</span></p>${h}<button class="full" id="e">${V.n?"Закончить":"Выбрать другой класс"}</button>`,"ask",vAsk);
+  show(`<p class="st"><b>${s[0]} класс</b><span>${V.n?`верно ${V.ok} из ${V.n}`:"вопрос 1"}</span></p>${h}<button class="full" id="e">${V.n?"Закончить":"Выбрать другой класс"}</button>${done&&V.f!="open"?adMid("ask",V.n,s[0],s[2]):V.f=="open"&&!done&&V.n?adMid("ask",V.n,s[0],s[2]):""}`,"ask",vAsk); adBack=vQ;
   const mark=y=>{ const st=mem.get("vop",{}); V.n++;
     if(y){V.ok++;st[qid(i)]=1}else{delete st[qid(i)];const t=s[0]+" класс: "+s[2];V.miss[t]=(V.miss[t]||0)+1}
     mem.set("vop",st); buzz(y) };
@@ -243,8 +251,8 @@ function vEnd(){
   const m=Object.entries(V.miss).sort((a,b)=>b[1]-a[1]).slice(0,5);
   show(`<div class="q"><span class="big">${V.ok} из ${V.n}</span><p>верных ответов</p></div><div class="bar"><i style="width:${V.n?V.ok/V.n*100:0}%"></i></div>
   ${m.length?`<div><h2>Что повторить</h2>${m.map(x=>`<p class="msg" style="margin-top:8px">${esc(x[0])}</p>`).join("")}</div>`:""}
-  <button class="go full" id="a">Ещё вопросы</button><a class="btn full" href="${esc(shareUrl(`Мой результат в опросе по биологии: ${V.ok} из ${V.n}. Проверь себя!`))}">Поделиться результатом</a>`,"ask",vAsk);
-  $("#a").onclick=vAsk;
+  <button class="go full" id="a">Ещё вопросы</button><a class="btn full" href="${esc(shareUrl(`Мой результат в опросе по биологии: ${V.ok} из ${V.n}. Проверь себя!`))}">Поделиться результатом</a>${adCard("ask",K||0,m.map(x=>x[0]).join(),0)}`,"ask",vAsk);
+  adBack=vEnd; $("#a").onclick=vAsk;
 }
 /* ---------- КАРТИНКИ ---------- */
 /* вопрос = [номер рисунка, номер подписи, 1 — если надо найти номер]; подпись -1 — «что нарисовано» */
@@ -258,7 +266,7 @@ function vPics(){
   
   show(`<h2>Угадай по картинке</h2><div><h3>Класс</h3><div class="gr pg4" style="margin-top:9px">${PG.map(g=>`<button data-g="${g}" aria-pressed="${g==GP}"><b>${g||"Все"}</b></button>`).join("")}</div></div>
   <div><h3>Вопросы</h3><div class="row" style="margin-top:9px">${Object.keys(PK).map(f=>`<button data-f="${f}" aria-pressed="${f==FP}">${PK[f][0]}</button>`).join("")}</div></div>
-  <button class="go full" id="go">Начать</button>`,"pics");
+  <button class="go full" id="go">Начать</button>${adHome()}`,"pics");
   app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{GP=+b.dataset.g;mem.set("pgr",GP);keep(vPics)});
   app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{FP=b.dataset.f;mem.set("pfm",FP);keep(vPics)});
   $("#go").onclick=()=>{ const s=mem.get("pic",{}), P=shuf(ppool()); Z={q:[...P.filter(q=>!s[pid(q)]),...P.filter(q=>s[pid(q)])],ok:0,n:0,miss:{},o:null,p:null}; vPic() };
@@ -273,7 +281,7 @@ function vPic(){
   <h2 class="pq">${k<0?esc(p.q||"Что здесь нарисовано?"):w0?`Найди на рисунке: ${esc(p.l[k])}`:`Что под ${bk?"буквой":"номером"} ${badge}?`}</h2>
   <div class="opts ${w0?"on":""}">${Z.o.map((o,j)=>`<button data-o="${j}" class="${done?(o===right?"ok":j===Z.p?"no":""):""}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>
   ${done?`<div class="msg ${y?"ok":"no"}"><p class="an">${y?"Верно!":"Неверно"}</p><p>${k<0?`На рисунке: ${esc(right)}.`:`${bk?"Буква":"Номер"} ${esc(p.k[k])}: ${esc(p.l[k])}. Рисунок: ${esc(p.n)}.`}</p><p class="mut sm">${esc(p.s)}</p>${rep("Картинка: "+p.n+(k<0?"":", "+p.k[k]+" — "+p.l[k])+" ("+p.s+")")}</div><button class="go full" id="nx">Дальше</button>`:""}
-  <button class="full" id="e">${Z.n?"Закончить":"Назад"}</button>`,"pics",vPics);
+  <button class="full" id="e">${Z.n?"Закончить":"Назад"}</button>${done?adMid("pics",Z.n,p.g[p.g.length-1],p.n):""}`,"pics",vPics); adBack=vPic;
   const nq=Z.q[1]; if(nq) new Image().src=picSrc(PICS[nq[0]]);
   $("#im").onclick=()=>zoom([picSrc(p)],0,()=>{}); $("#e").onclick=()=>Z.n?vPicEnd():vPics();
   if(done){ $("#nx").onclick=()=>{const q=Z.q.shift();if(!y)Z.q.splice(Math.min(6,Z.q.length),0,q);Z.o=null;vPic()}; $("#nx").scrollIntoView({block:"nearest"}) }
@@ -284,8 +292,8 @@ function vPicEnd(){
   const m=Object.entries(Z.miss).sort((a,b)=>b[1]-a[1]).slice(0,5);
   show(`<div class="q"><span class="big">${Z.ok} из ${Z.n}</span><p>верных ответов</p></div><div class="bar"><i style="width:${Z.n?Z.ok/Z.n*100:0}%"></i></div>
   ${m.length?`<div><h2>Что повторить</h2>${m.map(x=>`<p class="msg" style="margin-top:8px">${esc(x[0])}</p>`).join("")}</div>`:""}
-  <button class="go full" id="a">Ещё картинки</button><a class="btn full" href="${esc(shareUrl(`Мой результат по картинкам: ${Z.ok} из ${Z.n}. Проверь себя!`))}">Поделиться результатом</a>`,"pics",vPics);
-  $("#a").onclick=vPics;
+  <button class="go full" id="a">Ещё картинки</button><a class="btn full" href="${esc(shareUrl(`Мой результат по картинкам: ${Z.ok} из ${Z.n}. Проверь себя!`))}">Поделиться результатом</a>${adCard("pics",GP||0,"",0)}`,"pics",vPics);
+  adBack=vPicEnd; $("#a").onclick=vPics;
 }
 /* ---------- ТЕРМИНЫ ---------- */
 const TK={card:"Карточки",term:"Угадай термин",def:"Угадай определение",odd:"Кто лишний",ord:"По порядку"};
@@ -299,7 +307,7 @@ const tpool=()=>isOrd()?ORD.filter(x=>!GT||x.g==GT):isOdd()?ODD.filter(x=>!LV||x
 const TI={card:["Открой карточку и проверь, знаешь ли термин",()=>TERMS.length+" карточек"],term:["Прочитай определение и найди термин",()=>TERMS.length+" терминов"],def:["Прочитай термин и найди определение",()=>TERMS.length+" определений"],odd:["Найди одно лишнее из четырёх",()=>ODD.length+" заданий"],ord:["Расставь шаги по порядку",()=>ORD.length+" заданий"]};
 function vTerms(){
   if(typeof TERMS=="undefined"||typeof ODD=="undefined"||typeof ORD=="undefined") return show(`<h2>Игры не загрузились</h2><p>Проверь интернет и открой бота заново.</p>`,"terms");
-  show(`<h2>Игры</h2><div class="gm">${Object.keys(TK).map(f=>`<button data-f="${f}"><b>${TK[f]}</b><span>${TI[f][0]}</span><small>${TI[f][1]()}</small></button>`).join("")}</div>`,"terms");
+  show(`<h2>Игры</h2><div class="gm">${Object.keys(TK).map(f=>`<button data-f="${f}"><b>${TK[f]}</b><span>${TI[f][0]}</span><small>${TI[f][1]()}</small></button>`).join("")}</div>${adHome()}`,"terms");
   app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{FT=b.dataset.f;TT="";vGame()});
 }
 /* настройка перед игрой */
@@ -320,10 +328,10 @@ function tdone(g){ const t=Y.q[0], s=mem.get("trm",{}); Y.n++; if(g){Y.ok++;s[t.
 function tnext(g){ const t=Y.q.shift(); if(!g)Y.q.splice(Math.min(6,Y.q.length),0,t); Y.o=null; vTerm() }
 function vTerm(){
   if(!Y.q.length) return vTermEnd();
-  const t=Y.q[0], head=`<p class="st"><b>${t.g} класс</b><span>${Y.n?`знаю ${Y.ok} из ${Y.n}`:"термин 1"}</span></p>`, end=`<button class="full" id="e">${Y.n?"Закончить":"Назад"}</button>`;
+  const t=Y.q[0], head=`<p class="st"><b>${t.g} класс</b><span>${Y.n?`знаю ${Y.ok} из ${Y.n}`:"термин 1"}</span></p>`, end=`<button class="full" id="e">${Y.n?"Закончить":"Назад"}</button>${FT=="card"||Y.p!==null&&Y.o?adMid("terms",Y.n,t.g,t.s):""}`;
   if(FT=="card"){
     show(`${head}<button class="tc pop" id="tc" aria-expanded="false"><span class="ti"><span class="tf"><small>${esc(t.s)}</small><b>${esc(t.t)}</b><small>Нажми, чтобы перевернуть</small></span><span class="tf tb" aria-hidden="true"><small>${esc(t.t)}</small><span class="td">${esc(t.d)}</span></span></span></button>
-    <div class="two" id="kn" hidden><button id="no">Не знал</button><button class="go" id="ok">Знал</button></div>${end}`,"terms",vGame);
+    <div class="two" id="kn" hidden><button id="no">Не знал</button><button class="go" id="ok">Знал</button></div>${end}`,"terms",vGame); adBack=vTerm;
     $("#tc").onclick=()=>{ const o=$("#tc").classList.toggle("on"); $("#tc").setAttribute("aria-expanded",o); $(".tf").setAttribute("aria-hidden",o); $(".tb").setAttribute("aria-hidden",!o); $("#kn").hidden=false };
     $("#no").onclick=()=>{tdone(0);tnext(0)}; $("#ok").onclick=()=>{tdone(1);tnext(1)};
   }else{
@@ -333,7 +341,7 @@ function vTerm(){
     const done=Y.p!==null, y=done&&Y.o[Y.p]===right;
     show(`${head}<h2 class="pq ${done?"":"pop"}">${FT=="term"?esc(t.d):"Что такое «"+esc(t.t)+"»?"}</h2>
     <div class="opts">${Y.o.map((o,j)=>`<button data-o="${j}" class="${done?(o===right?"ok":j===Y.p?"no":""):""}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>
-    ${done?`<div class="msg ${y?"ok":"no"}"><p class="an">${y?"Верно!":"Неверно"}</p><p><b>${esc(t.t)}</b>: ${esc(t.d[0].toLowerCase()+t.d.slice(1))}.</p>${rep("Термин: "+t.t+" — "+t.d)}</div><button class="go full" id="nx">Дальше</button>`:""}${end}`,"terms",vGame);
+    ${done?`<div class="msg ${y?"ok":"no"}"><p class="an">${y?"Верно!":"Неверно"}</p><p><b>${esc(t.t)}</b>: ${esc(t.d[0].toLowerCase()+t.d.slice(1))}.</p>${rep("Термин: "+t.t+" — "+t.d)}</div><button class="go full" id="nx">Дальше</button>`:""}${end}`,"terms",vGame); adBack=vTerm;
     if(done){ $("#nx").onclick=()=>tnext(y); $("#nx").scrollIntoView({block:"nearest"}) }
     else app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{ Y.p=+b.dataset.o; tdone(Y.o[Y.p]===right); const yy=scrollY; vTerm(); scrollTo(0,yy); $("#nx").scrollIntoView({block:"nearest"}) });
   }
@@ -349,7 +357,7 @@ function vOdd(){
   show(`<p class="st"><b>Кто лишний</b><span>${OG.n?`верно ${OG.ok} из ${OG.n}`:"задание 1"}</span></p><h2 class="${done?"":"pop"}">Найди лишнее</h2>
   <div class="opts od">${OG.o.map((o,j)=>`<button data-o="${j}" class="${done?(o===x.o?"ok":j===OG.p?"no":""):""}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>
   ${done?`<div class="msg ${y?"ok":"no"}"><p class="an">${y?"Верно!":"Неверно"}</p><p>${y?"":`Лишнее: <b>${esc(x.o)}</b>. `}${esc(x.e)}</p>${rep("Кто лишний: "+[x.o,...x.r].join(", "))}</div><button class="go full" id="nx">Дальше</button>`:""}
-  <button class="full" id="e">${OG.n?"Закончить":"Назад"}</button>`,"terms",vGame);
+  <button class="full" id="e">${OG.n?"Закончить":"Назад"}</button>${done?adMid("odd",OG.n,x.g||0,""):""}`,"terms",vGame); adBack=vOdd;
   $("#e").onclick=()=>OG.n?vOddEnd():vGame();
   if(done){ $("#nx").onclick=()=>{const q=OG.q.shift();if(!y)OG.q.splice(Math.min(6,OG.q.length),0,q);OG.o=null;vOdd()}; $("#nx").scrollIntoView({block:"nearest"}) }
   else app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{ OG.p=+b.dataset.o; const g=OG.o[OG.p]===x.o, s=mem.get("odd",{}); OG.n++;
@@ -359,8 +367,8 @@ function vOddEnd(){
   const m=Object.values(OG.miss).slice(0,8);
   show(`<div class="q"><span class="big">${OG.ok} из ${OG.n}</span><p>верных ответов</p></div><div class="bar"><i style="width:${OG.n?OG.ok/OG.n*100:0}%"></i></div>
   ${m.length?`<div><h2>Что повторить</h2>${m.map(x=>`<p class="msg" style="margin-top:8px"><b>${esc([x.o,...x.r].join(", "))}</b><br>${esc(x.e)}</p>`).join("")}</div>`:""}
-  <button class="go full" id="a">Играть ещё</button><a class="btn full" href="${esc(shareUrl(`Мой результат в игре «Кто лишний»: ${OG.ok} из ${OG.n}. Проверь себя!`))}">Поделиться результатом</a>`,"terms",vGame);
-  $("#a").onclick=vGame;
+  <button class="go full" id="a">Играть ещё</button><a class="btn full" href="${esc(shareUrl(`Мой результат в игре «Кто лишний»: ${OG.ok} из ${OG.n}. Проверь себя!`))}">Поделиться результатом</a>${adCard("odd",0,"",0)}`,"terms",vGame);
+  adBack=vOddEnd; $("#a").onclick=vGame;
 }
 /* «По порядку»: ученик нажимает шаги по очереди, повторное нажатие убирает номер */
 let RD=null;
@@ -376,7 +384,7 @@ function vOrd(){
     ${y?"":`<div><h3>Твой ответ</h3><ol class="ol">${RD.a.map((s,i)=>`<li class="${x.s[i]===s?"":"no"}"><span class="nb">${i+1}</span><span>${esc(s)}</span></li>`).join("")}</ol></div>`}<button class="go full" id="nx">Дальше</button>`
   :`<p class="mut">Нажимай по очереди, начиная с первого.</p><div class="opts or">${RD.o.map((s,j)=>{const k=RD.a.indexOf(s);return `<button data-o="${j}" aria-pressed="${k>=0}"><span class="nb">${k<0?"":k+1}</span><span>${esc(s)}</span></button>`}).join("")}</div>
     <button class="go full" id="ck" ${RD.a.length<L?"disabled":""}>${RD.a.length<L?`Выбрано ${RD.a.length} из ${L}`:"Проверить"}</button>`}
-  <button class="full" id="e">${RD.n?"Закончить":"Назад"}</button>`,"terms",vGame);
+  <button class="full" id="e">${RD.n?"Закончить":"Назад"}</button>${RD.done?adMid("ord",RD.n,x.g,x.t):""}`,"terms",vGame); adBack=vOrd;
   $("#e").onclick=()=>RD.n?vOrdEnd():vGame();
   if(RD.done){ $("#nx").onclick=()=>{const q=RD.q.shift();if(!y)RD.q.splice(Math.min(5,RD.q.length),0,q);RD.o=null;vOrd()}; return }
   const again=()=>{const yy=scrollY;vOrd();scrollTo(0,yy)};
@@ -388,15 +396,15 @@ function vOrdEnd(){
   const m=Object.values(RD.miss).slice(0,8);
   show(`<div class="q"><span class="big">${RD.ok} из ${RD.n}</span><p>собрано верно</p></div><div class="bar"><i style="width:${RD.n?RD.ok/RD.n*100:0}%"></i></div>
   ${m.length?`<div><h2>Что повторить</h2>${m.map(x=>`<p class="msg" style="margin-top:8px"><b>${esc(x.t)}</b><br>${esc(x.s.join(" → "))}</p>`).join("")}</div>`:""}
-  <button class="go full" id="a">Играть ещё</button><a class="btn full" href="${esc(shareUrl(`Мой результат в игре «По порядку»: ${RD.ok} из ${RD.n}. Проверь себя!`))}">Поделиться результатом</a>`,"terms",vGame);
-  $("#a").onclick=vGame;
+  <button class="go full" id="a">Играть ещё</button><a class="btn full" href="${esc(shareUrl(`Мой результат в игре «По порядку»: ${RD.ok} из ${RD.n}. Проверь себя!`))}">Поделиться результатом</a>${adCard("ord",GT||0,"",0)}`,"terms",vGame);
+  adBack=vOrdEnd; $("#a").onclick=vGame;
 }
 function vTermEnd(){
   const m=Object.entries(Y.miss).slice(0,8);
   show(`<div class="q"><span class="big">${Y.ok} из ${Y.n}</span><p>терминов ты знаешь</p></div><div class="bar"><i style="width:${Y.n?Y.ok/Y.n*100:0}%"></i></div>
   ${m.length?`<div><h2>Что повторить</h2>${m.map(x=>`<p class="msg" style="margin-top:8px"><b>${esc(x[0])}</b><br>${esc(x[1])}</p>`).join("")}</div>`:""}
-  <button class="go full" id="a">Ещё термины</button><a class="btn full" href="${esc(shareUrl(`Знаю ${Y.ok} из ${Y.n} терминов по биологии. Проверь себя!`))}">Поделиться результатом</a>`,"terms",vGame);
-  $("#a").onclick=vGame;
+  <button class="go full" id="a">Ещё термины</button><a class="btn full" href="${esc(shareUrl(`Знаю ${Y.ok} из ${Y.n} терминов по биологии. Проверь себя!`))}">Поделиться результатом</a>${adCard("terms",GT||0,"",0)}`,"terms",vGame);
+  adBack=vTermEnd; $("#a").onclick=vGame;
 }
 /* ---------- ПОИСК ---------- */
 let LAST="";
@@ -412,11 +420,11 @@ function vFind(){
       +sec("Термины",r.t.map(t=>`<div class="msg"><p><b>${esc(t.t)}</b>: ${esc(t.d[0].toLowerCase()+t.d.slice(1))}.</p><p class="mut sm">${t.g} класс, ${esc(t.s)}</p></div>`))
       +sec("По порядку",r.o.map(o=>`<div class="msg"><p class="an">${esc(o.t)}</p><ol class="li">${o.s.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`))
       +sec("Рисунок",r.p.map((p,j)=>`<button class="pic" data-p="${j}" aria-label="Увеличить рисунок"><img src="${picSrc(p)}" width="${p.w[0]}" height="${p.w[1]}" alt="${esc(p.n)}"></button><p style="margin-top:8px"><b>${esc(p.n)}.</b> ${p.k.map((k,i)=>`${esc(k)} – ${esc(p.l[i].toLowerCase())}`).join(", ")}.</p><p class="mut sm">${esc(p.s)}</p>`))
-      +sec("Вопросы и ответы",r.q.slice(0,4).map(qa))+(more.length?`<button class="full" id="mr">Ещё ответы: ${more.length}</button>`:"")
+      +sec("Вопросы и ответы",r.q.slice(0,4).map(qa))+(more.length?`<button class="full" id="mr">Ещё ответы: ${more.length}</button>`:"")+adFind(r.k.length?r.k[0][0]:0,r.k.length?r.k[0][1]:x,r.k.length?r.k[0][1]:"")
       :`<div class="msg no"><p>В базе такого ответа нет. Напиши короче или спроси учителя.</p></div><a class="btn go full" href="${CONFIG.me}">Спросить учителя</a>`;
     box.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>zoom([picSrc(r.p[+b.dataset.p])],0,()=>{}));
     if($("#mr")) $("#mr").onclick=()=>{ $("#mr").outerHTML=`<div class="fs">${more.map(qa).join("")}</div>` } };
-  let t; $("#sq").oninput=()=>{clearTimeout(t);t=setTimeout(run,250)}; run();
+  adBack=vFind; let t; $("#sq").oninput=()=>{clearTimeout(t);t=setTimeout(run,250)}; run();
 }
 /* ---------- ПРОГРЕСС НА ВСЕХ УСТРОЙСТВАХ ----------
    Хранится в облаке самого Telegram (CloudStorage), у каждого ученика своё. Запись: 5 знаков — код вопроса, 4 знака — минута ответа и «знает / не знает».
@@ -495,14 +503,14 @@ const book3d=(b,big)=>`<span class="bk ${big?"xl":""}" style="--e:${b.e}"><i cla
 let BF="";
 function vBooks(){
   const l=BOOKS.filter(b=>!BF||b.s==BF);
-  show(`<h2>Мои книги</h2><p>Нажми на книгу, чтобы рассмотреть её и заглянуть внутрь.</p>
+  show(`${shTabs()}<h2>Мои книги</h2><p>Нажми на книгу, чтобы рассмотреть её и заглянуть внутрь.</p>
   <div class="row">${[["","Все"],["bio","Биология"],["chem","Химия"]].map(x=>`<button data-b="${x[0]}" aria-pressed="${x[0]==BF}">${x[1]}</button>`).join("")}</div>
   <div class="shelf">${l.map((b,i)=>`<button data-k="${b.id}" style="--i:${i}"><span class="scene">${book3d(b)}</span><b>${esc(b.n)}</b><span class="mut sm">${b.p} сум</span></button>`).join("")}</div>
-  <a class="btn full" href="https://t.me/otzyvi_nj">Отзывы учеников</a>`,"books");
-  app.querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{BF=x.dataset.b;keep(vBooks)});
+  <a class="btn full" href="https://t.me/otzyvi_nj">Отзывы учеников</a>`,"shop");
+  shOn(); app.querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{BF=x.dataset.b;keep(vBooks)});
   app.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>vBook(x.dataset.k));
 }
-function vBook(id){
+function vBook(id,back){
   const b=BOOKS.find(x=>x.id==id), msg=encodeURIComponent(`Здравствуйте! Хочу заказать книгу «${b.n.replace(/\u2060/g,"")}».`);
   show(`<div class="stage"><div class="scene">${book3d(b,1)}</div></div>
   ${PGS[b.id]?`<div class="pg" hidden><button id="pv" aria-label="Предыдущая страница">←</button><button id="zm"></button><button id="nx" aria-label="Следующая страница">→</button></div>`:""}
@@ -513,7 +521,7 @@ function vBook(id){
   <div class="msg">${b.pr.map(x=>`<p class="st"><span>${x[0]}</span><b>${x[1]} сум</b></p>`).join("")}<p class="mut sm">Доставка BTS или EMU Express: по Ташкенту 1 день, в другие регионы 1–2 дня.</p></div>
   <a class="btn go full" href="${CONFIG.me}?text=${msg}">Заказать книгу</a>
   ${b.v?`<a class="btn full" href="${BCH}${b.v}">Смотреть видеообзор</a>`:""}${b.t?`<a class="btn full" href="${BCH}${b.t}">Скачать пробник</a>`:""}
-  <button class="full" id="al">Все книги</button>`,"books",vBooks);
+  <button class="full" id="al">${back?"Назад":"Все книги"}</button>`,"shop",back||vBooks);
   const k=$(".bk.xl"), stage=$(".stage"), op=$("#op"), N=PGS[b.id]||0, bl=Array.from({length:N},(_,i)=>pgSrc(b,i)), sh=[...app.querySelectorAll(".sh")]; let r=-28, x0=null, sx=0, moved=0, cur=0;
   const turn=()=>k.style.setProperty("--r",r+"deg"), isOpen=()=>k.classList.contains("open");
   const load=i=>{const m=sh[i]&&sh[i].firstChild;if(m&&!m.src)m.src=m.dataset.src};
@@ -525,7 +533,7 @@ function vBook(id){
   stage.onpointermove=e=>{if(x0===null)return;const d=e.clientX-x0;x0=e.clientX;moved+=Math.abs(d);if(!isOpen()){r=Math.max(-65,Math.min(40,r+d*.5));turn()}};
   stage.onpointerup=stage.onpointercancel=e=>{if(x0===null)return;x0=null;k.classList.remove("drag");const d=e.clientX-sx;
     if(isOpen()&&N&&Math.abs(d)>35)page(cur+(d<0?1:-1));else if(moved<6&&e.type=="pointerup")isOpen()&&N?zoom(bl,cur,page):op.click()};
-  $("#al").onclick=vBooks;
+  $("#al").onclick=back||vBooks;
 }
 /* страница на весь экран: касание приближает, свайп листает */
 function zoom(L,i,done){
@@ -542,8 +550,87 @@ function zoom(L,i,done){
   onBack=()=>d.close(); if(can("7.7"))tg.disableVerticalSwipes();
   set(i); d.showModal();
 }
+/* ---------- КУРСЫ И КНИГИ ----------
+   Цены и тексты курсов правятся здесь, книг — в списке BOOKS выше.
+   Период сам меняется по дате Ташкента: до 3 января видны даты старта, с марта остаются только видеокурсы. */
+const TDAY=new Date(Date.now()+5*36e5).toISOString().slice(0,10), LIVE=TDAY<"2027-03-01", START=TDAY<"2027-01-03";
+const RES={bio:"https://t.me/najmiddinov_kurs/25",chem:"https://t.me/najmiddinov_kurs/88"};
+const COURSES=[
+ {id:"t",on:LIVE,img:["c_t","c_t_week","c_t_incl"],n:"Биология 1–32, теория",p:"200 000 сум в месяц",w:"Для тебя, если читаешь учебник, но теряешь баллы на вопросах 1–32.",f:["Вт, Чт, Сб в 21:00–22:30, онлайн",START?"Старт 2 января":"","Около 16 000 сум за урок","Вместе с курсом 33–43: 500 000 сум в месяц за оба"],m:"Хочу записаться на курс «Биология 1–32, теория», 200 000 сум в месяц.",r:"bio",a:"Записаться"},
+ {id:"z",on:LIVE,img:["c_z","c_z_week","c_z_incl"],n:"Биология 33–43, задачи",p:"300 000 сум в месяц",w:"Для тебя, если хочешь максимум за задачи и письменную часть.",f:["Пн, Ср, Пт в 21:00–22:30, онлайн",START?"Старт 1 января":"","Около 24 000 сум за урок","Вместе с курсом 1–32: 500 000 сум в месяц за оба"],m:"Хочу записаться на курс «Биология 33–43, задачи», 300 000 сум в месяц.",r:"bio",a:"Записаться"},
+ {id:"chem",on:LIVE,img:["c_chem"],n:"Химия 1–43",p:"300 000 сум в месяц",w:"Для тебя, если сдаёшь национальный сертификат по химии.",f:["Учитель: Эргашева Хушнозабону","Все задания, от 1 до 43","Дни и время подскажем в чате"],m:"Хочу записаться на курс химии 1–43, 300 000 сум в месяц. Подскажите дни и время.",r:"chem",a:"Записаться"},
+ {id:"rec",on:!LIVE,img:["v_rec"],n:"Записи курса биологии 1–43",p:"цену подскажу в чате",w:"Теория 1–32 и задачи 33–43 в записи.",f:["Разбор вариантов уровня сертификата","Начни в любой день"],m:"Хочу записи курса биологии 1–43. Сколько стоит?",r:"bio",a:"Узнать цену"},
+ {id:"vt",v:1,on:true,img:["v_tasks","s1","s2","s3","s4","s5","s6"],n:"Задачи с нуля, 6 этапов",p:"300 000 сум за этап",w:"Для тебя, если задачи пока не получаются. От простых до уровня сертификата.",f:["Объяснение всех тем на видео","В первых трёх этапах 2000 задач","Доступ навсегда","От двух этапов скидка"],m:"Хочу купить видеокурс «Задачи с нуля». Этап: ",r:"bio",a:"Купить видеокурс"},
+ {id:"vb",v:1,on:true,img:["v_bio"],n:"Биология по классам, 5–11",p:"200 000 сум за класс",w:"Для тебя, если нужно пройти школьную программу с самого начала.",f:["Видеоуроки по всем темам","Тест после каждого урока и видеоразбор","Авторские конспекты"],m:"Хочу купить видеокурс по биологии, 200 000 сум за класс. Мне нужен класс: ",r:"bio",a:"Купить видеокурс"},
+ {id:"vo",v:1,on:true,img:["v_org"],n:"Вся органическая химия",p:"400 000 сум один раз",w:"Для тебя, если органика не складывается в одну картину.",f:["22 урока примерно по 45 минут","Около 18 000 сум за урок"],m:"Хочу купить видеокурс по органической химии, 400 000 сум.",r:"chem",a:"Купить видеокурс"},
+ {id:"vi",v:1,on:true,img:["v_iq"],n:"Задачи из «IQ Химия»",p:"400 000 сум один раз",w:"Для тебя, если решаешь эту книгу и застреваешь на задачах.",f:["Растворы, диссоциация, пластинка, электролиз","Пошаговый разбор каждого типа"],m:"Хочу купить видеокурс по задачам из «IQ Химия», 400 000 сум.",r:"chem",a:"Купить видеокурс"}
+].filter(c=>c.on);
+const cImg=i=>`bot/c/${i}.jpg?v=${VER}`, cAsk=t=>CONFIG.me+"?text="+encodeURIComponent("Здравствуйте! "+t+"\n\nИмя: ");
+let SH="c";
+TABS.shop=["Курсы",()=>{SH="c";vShop()}];
+function vShop(){
+  if(SH=="b") return vBooks();
+  const card=c=>`<button class="cc" data-c="${c.id}"><img src="${cImg(c.img[0])}" width="1280" height="800" alt="" loading="lazy"><b>${esc(c.n)}</b><span>${esc(c.p)}</span></button>`;
+  const l=COURSES.filter(c=>!c.v), v=COURSES.filter(c=>c.v);
+  show(`${shTabs()}<h2>${LIVE?"Готовимся к национальному сертификату":"Учись в своём темпе"}</h2><div class="cl">${l.map(card).join("")}</div>
+  <h2>Видеокурсы</h2><p>Уроки в записи, начни в любой день.</p><div class="cl">${v.map(card).join("")}</div>
+  <a class="btn full" href="${RES.bio}">Результаты учеников</a><a class="btn go full" href="${cAsk("Помогите выбрать курс.")}">Помочь выбрать курс</a>`,"shop");
+  shOn(); app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>vCourse(b.dataset.c));
+}
+const shTabs=()=>`<div class="two sh2"><button data-sh="c" aria-pressed="${SH=="c"}">Курсы</button><button data-sh="b" aria-pressed="${SH=="b"}">Книги</button></div>`;
+const shOn=()=>app.querySelectorAll("[data-sh]").forEach(b=>b.onclick=()=>{SH=b.dataset.sh;vShop()});
+/* back — куда вернуться: в список или к вопросу, с которого ученик пришёл */
+function vCourse(id,back){
+  const c=COURSES.find(x=>x.id==id); if(!c) return vShop();
+  show(`<div class="cs">${c.img.map((i,j)=>`<button data-i="${j}" aria-label="Увеличить"><img src="${cImg(i)}" width="1280" height="800" alt="${esc(c.n)}" ${j>1?'loading="lazy"':""}></button>`).join("")}</div>${c.img.length>1?`<p class="mut sm">Листай вбок: ${c.img.length} ${plural(c.img.length,"картинка","картинки","картинок")}</p>`:""}
+  <div><h2>${esc(c.n)}</h2><p style="margin-top:8px">${esc(c.w)}</p></div>
+  <div class="msg"><ul>${c.f.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="an">${esc(c.p)}</p></div>
+  <a class="btn go full" href="${cAsk(c.m)}">${c.a}</a><p class="mut sm">Откроется чат с учителем, текст уже написан.</p>
+  <a class="btn full" href="${RES[c.r]}">Результаты учеников</a><button class="full" id="al">${back?"Назад":"Все курсы"}</button>`,"shop",back||(()=>{SH="c";vShop()}));
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>zoom(c.img.map(cImg),+b.dataset.i,()=>{}));
+  $("#al").onclick=back||(()=>{SH="c";vShop()});
+}
+/* ---------- РЕКЛАМА ВНУТРИ РЕЖИМОВ ----------
+   Одна карточка после каждого 10-го ответа (под кнопкой «Дальше»), на экране результата, на стартовых экранах и под поиском.
+   Подбирается по классу и теме. Крестик убирает карточки между вопросами до конца дня. */
+const AD_EVERY=10;
+const ADS={
+ t:["Хочешь разбирать такие вопросы с учителем?"],z:["Хочешь максимум за задачи и письменную часть?"],rec:["Весь курс биологии 1–43 в записи"],vt:["Задачи пока не получаются? Начни с нуля"],
+ vb:["Повтори весь класс по видеоурокам"],chem:["Сдаёшь ещё и химию?"],vo:["Вся органика за 22 урока"],vi:["Застрял на задачах по химии?"],
+ konspekt:["Вся биология 5–11 в одной книге"],samoopros1:["Нравится проверять себя? Есть книга на 3500 вопросов"],samoopros2:["Нравится проверять себя? Есть книга на 5300 вопросов"],
+ v20:["Проверь себя на 20 полных вариантах"],z4143:["Письменная часть: 50 вариантов в книге"],sbornik:["Больше 2000 задач с решениями типовых"],teoriya:["Вся теория по химии 7–9 классов"]};
+const adItem=id=>COURSES.find(c=>c.id==id)||BOOKS.find(b=>b.id==id);
+function adList(m,g,t){
+  const task=/адач|Харди|Хольцингер/.test(t||""), gen=/енет|Мендел|сцеплен|митоз|мейоз|ДНК|РНК|нуклеин|АТФ|белка/i.test(t||""), so=g&&g<9?"samoopros1":"samoopros2", live=LIVE?"t":"rec";
+  const L=task?["z","sbornik","vt","z4143"]:gen?["vt",live,"sbornik",so]:m=="pics"?["konspekt","vb",live,so]:m=="terms"?[so,live,"konspekt","vb"]:m=="odd"?["v20",live,so,"z"]:m=="ord"?[live,"konspekt",so,"vb"]:m=="home"?[live,"konspekt","z","v20","chem","sbornik"]:[live,so,"konspekt","vb",g>8||!g?"v20":"konspekt"];
+  return [...new Set(L)].filter(adItem);
+}
+const AI={}; let adSeen="";
+function adCard(m,g,t,x){
+  const L=adList(m,g,t); if(!L.length) return "";
+  let i=AI[m]=(AI[m]===undefined?Math.floor(Math.random()*L.length):AI[m]+1)%L.length; if(L[i]==adSeen&&L.length>1) i=AI[m]=(i+1)%L.length; adSeen=L[i];
+  const id=L[i], a=adItem(id), bk=!a.img;
+  return `<aside class="ad" aria-label="Курсы и книги">${x?'<button class="adx" data-adx aria-label="Скрыть">✕</button>':""}<button class="adb" data-ad="${id}"><img class="${bk?"bkc":""}" src="${bk?`books/${id}.jpg?v=${VER}`:cImg(a.img[0])}" alt=""><span><small>${bk?"Книга":a.v?"Видеокурс":"Курс"}</small><b>${esc(ADS[id][0])}</b><em>${esc(a.n)}</em><i>${esc(bk?a.p+" сум":a.p)}</i></span></button></aside>`;
+}
+/* после ответа: n — сколько ответов уже дано */
+let adAt="", adHtml="";
+function adMid(m,n,g,t){
+  if(!n||n%AD_EVERY||mem.get("adoff","")==TDAY) return "";
+  const k=m+n; if(adAt!=k){ adAt=k; adHtml=adCard(m,g,t,1) } return adHtml;
+}
+/* одно место для всех нажатий по рекламе; back возвращает на тот же экран */
+let adBack=null, fK=null, fH="";
+/* в поиске карточка не меняется на каждую букву, только при новой теме */
+const adFind=(g,x,k)=>{ if(fK!==k){ fK=k; fH=adCard("find",g,x,0) } return fH };
+app.addEventListener("click",e=>{
+  if(e.target.closest("[data-adx]")){ mem.set("adoff",TDAY); adHtml=""; e.target.closest(".ad").remove(); return }
+  const b=e.target.closest("[data-ad]"); if(!b) return;
+  const id=b.dataset.ad, c=COURSES.some(x=>x.id==id), back=adBack; c?vCourse(id,back):vBook(id,back);
+});
+const adHome=()=>`<div><h3>Курсы и книги</h3><div style="margin-top:9px">${adCard("home",0,"",0)}</div><button class="full" data-all style="margin-top:8px">Все курсы и книги</button></div>`;
+app.addEventListener("click",e=>{ if(e.target.closest("[data-all]")) TABS.shop[1]() });
 (TABS[new URLSearchParams(location.search).get("t")]||TABS.ask)[1]();
-{ const k=new URLSearchParams(location.search).get("b"); if(TABS.books&&BOOKS.some(x=>x.id==k)) vBook(k) }
+{ const k=new URLSearchParams(location.search).get("b"); if(BOOKS.some(x=>x.id==k)){SH="b";vBook(k)} }
 /* если Telegram показал старую сохранённую копию — сразу открываем свежую */
 fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{ v=v.trim();
   if(/^\d+$/.test(v)&&+v>VER&&new URLSearchParams(location.search).get("v")!==v) { const p=new URLSearchParams(location.search); p.set("v",v); location.replace(location.pathname+"?"+p+location.hash) } }).catch(()=>{});
