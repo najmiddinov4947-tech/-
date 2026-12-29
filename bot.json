@@ -16,9 +16,7 @@
     [
      {
       "text": "📚 Книги",
-      "web_app": {
-       "url": "https://najmiddinov4947-tech.github.io/-/?t=books"
-      }
+      "callback_data": "books"
      },
      {
       "text": "🎓 Курсы",
@@ -64,6 +62,312 @@
      }
     ]
    ]
+  },
+  "books": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/start.jpg?v=2",
+   "caption": "<b>Мои книги по биологии и химии</b>\n\n📗 20 вариантов: <b>от 65 000 сум</b>\n✍️ Задания 41–43: <b>от 90 000 сум</b>\n🧮 Сборник задач A+: <b>80 000 сум</b>\n📘 Конспект 5–11: <b>120 000 сум</b>\n❓ Само-опрос 5–8: <b>80 000 сум</b>\n❓ Само-опрос 9–11: <b>80 000 сум</b>\n⚗️ Органическая химия: <b>80 000 сум</b>\n🧪 Теория — Химия: <b>85 000 сум</b>\n\nНажми на книгу: покажу, что внутри и как заказать.",
+   "kb": [
+    [
+     {
+      "text": "📗 20 вариантов",
+      "callback_data": "k_v20"
+     },
+     {
+      "text": "✍️ Задания 41–43",
+      "callback_data": "k_z4143"
+     }
+    ],
+    [
+     {
+      "text": "🧮 Сборник задач A+",
+      "callback_data": "k_sbornik"
+     },
+     {
+      "text": "📘 Конспект 5–11",
+      "callback_data": "k_konspekt"
+     }
+    ],
+    [
+     {
+      "text": "❓ Само-опрос 5–8",
+      "callback_data": "k_samoopros1"
+     },
+     {
+      "text": "❓ Само-опрос 9–11",
+      "callback_data": "k_samoopros2"
+     }
+    ],
+    [
+     {
+      "text": "⚗️ Органика",
+      "callback_data": "k_organika"
+     },
+     {
+      "text": "🧪 Теория — Химия",
+      "callback_data": "k_teoriya"
+     }
+    ],
+    [
+     {
+      "text": "← Назад",
+      "callback_data": "home"
+     }
+    ]
+   ]
+  },
+  "k_v20": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_v20.jpg?v=2",
+   "caption": "<b>20 вариантов</b>\nБиология, национальный сертификат\n\nДля тех, кто решает варианты и готовится к самому экзамену.\n\n✅ Задания 1–43 на уровне сертификата\n✅ Реальные задачи экзаменов\n✅ Проверенные варианты, ключи в конце\n✅ Видеоразбор книги можно взять отдельно\n\n📄 20 вариантов, 246 страниц\n💰 Чёрно-белая: <b>65 000 сум</b>\n💰 Цветная: <b>85 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB20%20%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=v20"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/60"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_z4143": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_z4143.jpg?v=2",
+   "caption": "<b>Задания 41–43</b>\nПисьменные работы по биологии\n\nДля тех, кто хочет взять максимум за письменную часть.\n\n✅ Все задачи на уровне сертификата\n✅ Советы и методика решения 41–43\n✅ Ответы в конце книги\n\n📄 50 вариантов, 150 задач\n💰 Формат A5: <b>90 000 сум</b>\n💰 Формат A4: <b>120 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%2041%E2%80%9343%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=z4143"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/57"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_sbornik": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_sbornik.jpg?v=2",
+   "caption": "<b>Сборник задач A+</b>\nБиология, от простых до сложных\n\nДля тех, кто учится решать задачи с нуля.\n\n✅ От самых простых задач до самых сложных\n✅ Перед темой — объяснение в виде конспекта\n✅ Решения типовых задач\n✅ Ключи к каждой теме\n\n📄 2000+ задач, 205 страниц\n💰 <b>80 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%20A%2B%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=sbornik"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/36"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_konspekt": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_konspekt.jpg?v=2",
+   "caption": "<b>Конспект 5–11</b>\nВся биология в одной книге\n\nДля быстрого повторения всей школьной биологии.\n\n✅ Вся школьная программа в виде конспекта\n✅ Рисунки и схемы\n✅ Без воды, только главное\n\n📄 240 страниц\n💰 <b>120 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%9A%D0%BE%D0%BD%D1%81%D0%BF%D0%B5%D0%BA%D1%82%205%E2%80%9311%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=konspekt"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/30"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_samoopros1": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_samoopros1.jpg?v=2",
+   "caption": "<b>Само-опрос 5–8</b>\nВопросы и ответы по биологии\n\nДля тех, кому не нужен партнёр для опроса.\n\n✅ Вопросы почти по каждой строчке тем\n✅ Ответы в конце книги\n✅ Указаны страницы, где найти ответ\n\n📄 3500 вопросов, 280 страниц\n💰 <b>80 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%A1%D0%B0%D0%BC%D0%BE-%D0%BE%D0%BF%D1%80%D0%BE%D1%81%205%E2%80%938%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=samoopros1"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/32"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_samoopros2": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_samoopros2.jpg?v=2",
+   "caption": "<b>Само-опрос 9–11</b>\nВопросы и ответы по биологии\n\nПродолжение первой части для старших классов.\n\n✅ Вопросы почти по каждой строчке тем\n✅ Ответы в конце книги\n✅ Указаны страницы, где найти ответ\n\n📄 5300 вопросов, 205 страниц\n💰 <b>80 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%A1%D0%B0%D0%BC%D0%BE-%D0%BE%D0%BF%D1%80%D0%BE%D1%81%209%E2%80%9311%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=samoopros2"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/48"
+     },
+     {
+      "text": "📥 Пробник",
+      "url": "https://t.me/najmiddinov_books/45"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_organika": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_organika.jpg?v=2",
+   "caption": "<b>Органическая химия</b>\nВся органика для ДТМ и сертификата\n\nДля тех, кто хочет разобраться в органике полностью.\n\n✅ Вся органическая химия в одной книге\n✅ Видеокурс докупается отдельно: 22 урока по 40–60 минут с объяснением всех тем\n\n💰 Книга: <b>80 000 сум</b>\n💰 Видеокурс: <b>400 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%85%D0%B8%D0%BC%D0%B8%D1%8F%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=organika"
+      }
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_teoriya": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_teoriya.jpg?v=2",
+   "caption": "<b>Теория — Химия</b>\nВся неорганика, 7–9 классы\n\nУпрощённая теория вместо трёх школьных учебников.\n\n✅ Все формулы и свойства веществ\n✅ Все элементы в одной книге\n✅ Красочные схемы, таблицы и рисунки\n\n📄 160 страниц\n💰 <b>85 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%A2%D0%B5%D0%BE%D1%80%D0%B8%D1%8F%20%E2%80%94%20%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=teoriya"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/34"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
   }
  },
  {
@@ -83,9 +387,7 @@
     [
      {
       "text": "📚 Книги",
-      "web_app": {
-       "url": "https://najmiddinov4947-tech.github.io/-/?t=books"
-      }
+      "callback_data": "books"
      },
      {
       "text": "🎬 Видеокурсы",
@@ -126,6 +428,312 @@
      {
       "text": "← Назад",
       "callback_data": "home"
+     }
+    ]
+   ]
+  },
+  "books": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/start.jpg?v=2",
+   "caption": "<b>Мои книги по биологии и химии</b>\n\n📗 20 вариантов: <b>от 65 000 сум</b>\n✍️ Задания 41–43: <b>от 90 000 сум</b>\n🧮 Сборник задач A+: <b>80 000 сум</b>\n📘 Конспект 5–11: <b>120 000 сум</b>\n❓ Само-опрос 5–8: <b>80 000 сум</b>\n❓ Само-опрос 9–11: <b>80 000 сум</b>\n⚗️ Органическая химия: <b>80 000 сум</b>\n🧪 Теория — Химия: <b>85 000 сум</b>\n\nНажми на книгу: покажу, что внутри и как заказать.",
+   "kb": [
+    [
+     {
+      "text": "📗 20 вариантов",
+      "callback_data": "k_v20"
+     },
+     {
+      "text": "✍️ Задания 41–43",
+      "callback_data": "k_z4143"
+     }
+    ],
+    [
+     {
+      "text": "🧮 Сборник задач A+",
+      "callback_data": "k_sbornik"
+     },
+     {
+      "text": "📘 Конспект 5–11",
+      "callback_data": "k_konspekt"
+     }
+    ],
+    [
+     {
+      "text": "❓ Само-опрос 5–8",
+      "callback_data": "k_samoopros1"
+     },
+     {
+      "text": "❓ Само-опрос 9–11",
+      "callback_data": "k_samoopros2"
+     }
+    ],
+    [
+     {
+      "text": "⚗️ Органика",
+      "callback_data": "k_organika"
+     },
+     {
+      "text": "🧪 Теория — Химия",
+      "callback_data": "k_teoriya"
+     }
+    ],
+    [
+     {
+      "text": "← Назад",
+      "callback_data": "home"
+     }
+    ]
+   ]
+  },
+  "k_v20": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_v20.jpg?v=2",
+   "caption": "<b>20 вариантов</b>\nБиология, национальный сертификат\n\nДля тех, кто решает варианты и готовится к самому экзамену.\n\n✅ Задания 1–43 на уровне сертификата\n✅ Реальные задачи экзаменов\n✅ Проверенные варианты, ключи в конце\n✅ Видеоразбор книги можно взять отдельно\n\n📄 20 вариантов, 246 страниц\n💰 Чёрно-белая: <b>65 000 сум</b>\n💰 Цветная: <b>85 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB20%20%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=v20"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/60"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_z4143": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_z4143.jpg?v=2",
+   "caption": "<b>Задания 41–43</b>\nПисьменные работы по биологии\n\nДля тех, кто хочет взять максимум за письменную часть.\n\n✅ Все задачи на уровне сертификата\n✅ Советы и методика решения 41–43\n✅ Ответы в конце книги\n\n📄 50 вариантов, 150 задач\n💰 Формат A5: <b>90 000 сум</b>\n💰 Формат A4: <b>120 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%2041%E2%80%9343%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=z4143"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/57"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_sbornik": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_sbornik.jpg?v=2",
+   "caption": "<b>Сборник задач A+</b>\nБиология, от простых до сложных\n\nДля тех, кто учится решать задачи с нуля.\n\n✅ От самых простых задач до самых сложных\n✅ Перед темой — объяснение в виде конспекта\n✅ Решения типовых задач\n✅ Ключи к каждой теме\n\n📄 2000+ задач, 205 страниц\n💰 <b>80 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%20A%2B%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=sbornik"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/36"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_konspekt": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_konspekt.jpg?v=2",
+   "caption": "<b>Конспект 5–11</b>\nВся биология в одной книге\n\nДля быстрого повторения всей школьной биологии.\n\n✅ Вся школьная программа в виде конспекта\n✅ Рисунки и схемы\n✅ Без воды, только главное\n\n📄 240 страниц\n💰 <b>120 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%9A%D0%BE%D0%BD%D1%81%D0%BF%D0%B5%D0%BA%D1%82%205%E2%80%9311%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=konspekt"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/30"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_samoopros1": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_samoopros1.jpg?v=2",
+   "caption": "<b>Само-опрос 5–8</b>\nВопросы и ответы по биологии\n\nДля тех, кому не нужен партнёр для опроса.\n\n✅ Вопросы почти по каждой строчке тем\n✅ Ответы в конце книги\n✅ Указаны страницы, где найти ответ\n\n📄 3500 вопросов, 280 страниц\n💰 <b>80 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%A1%D0%B0%D0%BC%D0%BE-%D0%BE%D0%BF%D1%80%D0%BE%D1%81%205%E2%80%938%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=samoopros1"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/32"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_samoopros2": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_samoopros2.jpg?v=2",
+   "caption": "<b>Само-опрос 9–11</b>\nВопросы и ответы по биологии\n\nПродолжение первой части для старших классов.\n\n✅ Вопросы почти по каждой строчке тем\n✅ Ответы в конце книги\n✅ Указаны страницы, где найти ответ\n\n📄 5300 вопросов, 205 страниц\n💰 <b>80 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%A1%D0%B0%D0%BC%D0%BE-%D0%BE%D0%BF%D1%80%D0%BE%D1%81%209%E2%80%9311%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=samoopros2"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/48"
+     },
+     {
+      "text": "📥 Пробник",
+      "url": "https://t.me/najmiddinov_books/45"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_organika": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_organika.jpg?v=2",
+   "caption": "<b>Органическая химия</b>\nВся органика для ДТМ и сертификата\n\nДля тех, кто хочет разобраться в органике полностью.\n\n✅ Вся органическая химия в одной книге\n✅ Видеокурс докупается отдельно: 22 урока по 40–60 минут с объяснением всех тем\n\n💰 Книга: <b>80 000 сум</b>\n💰 Видеокурс: <b>400 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%85%D0%B8%D0%BC%D0%B8%D1%8F%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=organika"
+      }
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
+     }
+    ]
+   ]
+  },
+  "k_teoriya": {
+   "photo": "https://najmiddinov4947-tech.github.io/-/bot/k_teoriya.jpg?v=2",
+   "caption": "<b>Теория — Химия</b>\nВся неорганика, 7–9 классы\n\nУпрощённая теория вместо трёх школьных учебников.\n\n✅ Все формулы и свойства веществ\n✅ Все элементы в одной книге\n✅ Красочные схемы, таблицы и рисунки\n\n📄 160 страниц\n💰 <b>85 000 сум</b>\n🚚 Доставка BTS или EMU Express: Ташкент 1 день, регионы 1–2 дня",
+   "kb": [
+    [
+     {
+      "text": "🛒 Заказать книгу",
+      "url": "https://t.me/njmddnv?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BD%D0%B8%D0%B3%D1%83%20%C2%AB%D0%A2%D0%B5%D0%BE%D1%80%D0%B8%D1%8F%20%E2%80%94%20%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F%C2%BB."
+     }
+    ],
+    [
+     {
+      "text": "👀 Полистать страницы",
+      "web_app": {
+       "url": "https://najmiddinov4947-tech.github.io/-/?t=books&b=teoriya"
+      }
+     }
+    ],
+    [
+     {
+      "text": "▶️ Видеообзор",
+      "url": "https://t.me/najmiddinov_books/34"
+     }
+    ],
+    [
+     {
+      "text": "← Все книги",
+      "callback_data": "books"
      }
     ]
    ]
